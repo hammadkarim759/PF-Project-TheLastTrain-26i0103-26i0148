@@ -24,4 +24,8 @@ void writeGameSummaryReport(const char* filename,
                             int score, int remainingEnergy, int remainingTime,
                             const bool objectives[NUM_OBJECTIVES], bool victory);
 
+// this uses dynamic memory, this is gonna store all the lines then go in out/summary 
+void addAuditEntry(const char* text);
+void clearAuditlog();                
+
 #endif // LOGGER_H
