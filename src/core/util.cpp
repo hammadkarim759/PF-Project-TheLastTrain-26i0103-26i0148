@@ -1,13 +1,8 @@
 #include "util.h"
-#include "config.h"
 #include <iostream>
-#include <fstream>
-#include <cstring>
-#include <cctype>
+using namespace std;
 
 // Primitive helper utilities, clamping, and screen control
-
-static char g_message[MESSAGE_BUFFER_LEN] = "";
 
 int clampInt(int val, int minVal, int maxVal) {
     if (val < minVal) return minVal;
@@ -16,81 +11,62 @@ int clampInt(int val, int minVal, int maxVal) {
 }
 
 void trimWhitespace(char* str) {
-    if (str == nullptr) return;
+    if (str == NULL) return;
 
-    int len = (int)strlen(str);
+    int length = 0;
+    while (str[length] != '\0')
+    {
+        length++;
+    }
+
+// it'll cut the extra character from the backk
+    while (length > 0 && (str[length - 1] == ' ' || str[length - 1] == '\t' || str[length - 1] == '\r' || str[length - 1] == '\n'))
+    {
+        length--;
+    }
+    str[length] = '\0';
+
+// first real characterr to be find here
     int start = 0;
-    while (start < len && isspace((unsigned char)str[start])) start++;
-
-    int end = len - 1;
-    while (end >= start && isspace((unsigned char)str[end])) end--;
-
-    int n = 0;
-    for (int i = start; i <= end; i++) {
-        str[n] = str[i];
-        n++;
-    }
-    str[n] = '\0';
-}
-
-bool stringEquals(const char* a, const char* b) {
-    if (a == nullptr || b == nullptr) return false;
-    return strcmp(a, b) == 0;
-}
-
-void printHeader(const char* title) {
-    std::cout << "\n========================================\n";
-    std::cout << " " << title << "\n";
-    std::cout << "========================================\n";
-}
-
-void clearScreen() {
-    std::cout << "\033[2J\033[H";
-}
-
-bool fileExists(const char* filename) {
-    if (filename == nullptr) return false;
-    std::ifstream file(filename);
-    return file.is_open();
-}
-
-void setMessage(const char* text) {
-    g_message[0] = '\0';
-    appendMessage(text);
-}
-
-void appendMessage(const char* text) {
-    if (text == nullptr) return;
-    int used = (int)strlen(g_message);
-    int space = MESSAGE_BUFFER_LEN - 1 - used;
-    if (space <= 0) return;
-    strncat(g_message, text, space);
-}
-
-void appendMessageInt(int value) {
-    char digits[16];
-    int n = 0;
-    bool negative = value < 0;
-    long v = negative ? -(long)value : (long)value;
-
-    if (v == 0) digits[n++] = '0';
-    while (v > 0 && n < 15) {
-        digits[n++] = (char)('0' + (v % 10));
-        v = v / 10;
+    while (str[start] == ' ' || str[start] == '\t')
+    {
+        start++;
     }
 
-    char out[20];
-    int o = 0;
-    if (negative) out[o++] = '-';
-    while (n > 0) out[o++] = digits[--n];
-    out[o] = '\0';
-    appendMessage(out);
-}
-
-void showMessage() {
-    if (g_message[0] != '\0') {
-        std::cout << "\n" << g_message;
+// move to left
+    int i = 0;
+    while (str[start + i] != '\0')
+    {
+        str[i] = str[start + i];
+        i++;
     }
-    g_message[0] = '\0';
+    str[i] = '\0';
 }
 
+bool stringEquals(const char* a, const char* b)
+{
+    if (a == NULL || b == NULL)
+    {
+        return false;
+    }
+
+    int i = 0;
+    while (a[i] != '\0' && b[i] != '\0' && a[i] == b[i])
+    {
+        i++;
+    }
+
+    if (a[i] == b[i])
+    {
+        return true;
+    }
+
+    return false;
+}
+
+void printHeader(const char* title)
+{
+    cout << "========================================" << endl;
+    cout << " " << title << "\n";
+    cout << "========================================" << endl;
+}
