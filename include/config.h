@@ -55,4 +55,15 @@ const int SCORE_LIFT_PASS           = 20;
 const int SCORE_PREPARE_TRAIN       = 100;
 const int SCORE_MISSION_VICTORY     = 100;
 
+const int MAX_SCORE = 520;
+const int MAX_MAP_LINES = 64;        
+const int MESSAGE_BUFFER_LEN = 1024;    
+const int EMERGENCY_TRIPS_GRANTED = 3;  
+
+const bool CONSUMABLE_PICKUP_COSTS = false;
+
+const char* const SAVE_FILE_PATH    = "./out/savegame.txt";
+const char* const SUMMARY_FILE_PATH = "./out/game_summary.txt";
+const char* const LOG_FILE_PATH     = "./out/session_log.txt";
+
 #endif // CONFIG_H
