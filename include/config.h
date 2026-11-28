@@ -19,7 +19,8 @@ const int MAX_ENTITIES_PER_ROOM = 5;
 const int MAX_NAME_LEN = 32;
 const int MAX_LINE_LEN = 256;
 const int MAX_MAP_LINES = 40;
-const int EMERGENCY_TRIPS_GRANTED = 3
+const int EMERGENCY_TRIPS_GRANTED = 3;
+const int AUDIT_GROW_STEP = 10;
 
 // --- Resource Action Costs ---
 const int COST_MOVE_ORDINARY_ENERGY = -2;
@@ -57,12 +58,8 @@ const int SCORE_LIFT_PASS           = 20;
 const int SCORE_PREPARE_TRAIN       = 100;
 const int SCORE_MISSION_VICTORY     = 100;
 
-const int MAX_SCORE = 520;
-const bool CONSUMABLE_PICKUP_COSTS = false;
-
 const char* const CABINET_CODE = "427";
 const char* const SAVE_FILE_PATH    = "./out/savegame.txt";
 const char* const SUMMARY_FILE_PATH = "./out/game_summary.txt";
-const char* const LOG_FILE_PATH     = "./out/session_log.txt";
 
 #endif // CONFIG_H
