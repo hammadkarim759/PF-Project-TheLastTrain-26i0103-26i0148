@@ -2,6 +2,8 @@
 #include "util.h"
 #include "level.h"
 #include <iostream>
+#include <fstream>
+#include <string>
 using namespace std;
 
 // Terminal UI and dashboard rendering using primitive parameters
@@ -75,44 +77,34 @@ if(clueHere==true){
 cout<<"-------------------------------------------"<<endl;
 }
 
-static void printConnection(char connType){
-if(connType==CONN_DOOR){
-    cout<<" D ";}
-else if(connType==CONN_WINDOW){
-    cout<<" W ";}
-else if(connType==CONN_LOCKED_DOOR){
-    cout<<" L ";}
-else if(connType==CONN_SOLID_WALL){
-    cout<<" # ";}
-else if(connType==CONN_LIFT1){
-    cout<<"L1 ";}
-else{
-    cout << "   ";}
-}
-
+// map of the building
 void renderAsciiBuilding(int playerFloor, int playerRoom,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]){
-const char* stairLabels[NUM_FLOORS]={"S1   ","S1,S2","S2   ","S3   ","S3   " };
-cout<<"           R1      R2      R3      R4"<<endl;
-for(int floor=NUM_FLOORS;floor>=1;floor--){
-    cout<<"F"<<floor<<" "<<stairLabels[floor-1]<<" ";
+(void)horizontalConn;
+ifstream file("./data/building.txt");
+if(!file.is_open()){
+    cout<<"Map file not found."<<endl;
+    return;}
 
-    for(int room=1;room<=ROOMS_PER_FLOOR;room++){
-        if(floor==playerFloor && room==playerRoom){
-            cout<<"[ P ]";}
-        else{
-            cout<< "[   ]";}
-        if(room<ROOMS_PER_FLOOR){
-            printConnection(horizontalConn[floor-1][room-1]);}
-    }
+string label="F"+to_string(playerFloor)+"-R"+to_string(playerRoom);
+string line;
+int lineNumber=0;
 
-if(floor==2 || floor==4 || floor==5){
-    cout<<" L2";}
-cout<<endl;
+while(getline(file,line)){
+    lineNumber++;
+    if(!line.empty() && line[line.size()-1]=='\r'){
+        line.erase(line.size()-1);}
+
+    // line 1 is the title and the drawing ends at line 17
+    if(lineNumber>=2 && lineNumber<=17){
+        size_t position=line.find(label);
+        if(position!=string::npos && line.size()>=position+10){
+            line.replace(position+5,5," [P] ");}
+        cout<<line<<endl;}
 }
+file.close();
 
-cout<<"D = Door, W = Window, L = Locked door, # = Wall"<<endl;
-cout<<"S = Stairs, L1 = Lift 1, L2 = Lift 2 (in room 4)"<<endl;
-cout<<"-------------------------------------------"<< endl;
+cout<<"D door  W window  L locked  # wall  L1 Lift 1  L2 Lift 2  S stairs  [P] you"<<endl;
+cout<<"-------------------------------------------"<<endl;
 }
 
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]){
