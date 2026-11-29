@@ -65,19 +65,19 @@ bool saveGameStateToFile(const char* filename,int playerFloor,int playerRoom,int
 ofstream file(filename);
 if(!file.is_open()) return false;
 
-file<<"PLAYER FLOOR: "<<playerFloor<<"\n";
-file<<"PLAYER ROOM: "<<playerRoom<<"\n";
-file<<"ENERGY: "<<energy<<"\n";
-file<<"TIME: "<<time<<"\n";
-file<<"SCORE: "<<score<<"\n";
-file<<"INVENTORY COUNT: "<<inventoryCount<<"\n";
-file<<"EMERGENCY TRIPS: "<<emergencyTripsLeft<<"\n";
-file<<"INVENTORY:";
+file<<"PLAYER_FLOOR "<<playerFloor<<"\n";
+file<<"PLAYER_ROOM "<<playerRoom<<"\n";
+file<<"ENERGY "<<energy<<"\n";
+file<<"TIME "<<time<<"\n";
+file<<"SCORE "<<score<<"\n";
+file<<"EMERGENCY_TRIPS "<<inventoryCount<<"\n";
+file<<"INVENTORY_COUNT "<<emergencyTripsLeft<<"\n";
+file<<"INVENTORY";
 for(int i=0;i<inventoryCount;i++){
     file<<" "<<inventory[i];}
 file<<"\n";
 
-file<<"OBJECTIVES: ";
+file<<"OBJECTIVES";
 for(int i=0;i<NUM_OBJECTIVES;i++){
     file<< " "<< objectives[i];}
 file<<"\n";
