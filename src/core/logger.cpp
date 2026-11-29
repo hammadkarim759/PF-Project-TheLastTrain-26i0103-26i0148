@@ -70,8 +70,8 @@ file<<"PLAYER_ROOM "<<playerRoom<<"\n";
 file<<"ENERGY "<<energy<<"\n";
 file<<"TIME "<<time<<"\n";
 file<<"SCORE "<<score<<"\n";
-file<<"EMERGENCY_TRIPS "<<inventoryCount<<"\n";
-file<<"INVENTORY_COUNT "<<emergencyTripsLeft<<"\n";
+file<<"EMERGENCY_TRIPS "<<emergencyTripsLeft<<"\n";
+file<<"INVENTORY_COUNT "<<inventoryCount<<"\n";
 file<<"INVENTORY";
 for(int i=0;i<inventoryCount;i++){
     file<<" "<<inventory[i];}
