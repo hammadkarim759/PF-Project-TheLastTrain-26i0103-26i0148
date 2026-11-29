@@ -26,6 +26,6 @@ void writeGameSummaryReport(const char* filename,
 
 // this uses dynamic memory, this is gonna store all the lines then go in out/summary 
 void addAuditEntry(const char* text);
-void clearAuditlog();                
+void clearAuditLog();                
 
 #endif // LOGGER_H

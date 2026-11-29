@@ -1,6 +1,7 @@
 #include "switches.h"
 #include "physics.h"
 #include "util.h"
+#include <iostream>
 using namespace std;
 
 // Door lock mechanics, lifts, and cabinet verification without structures

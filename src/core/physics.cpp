@@ -1,6 +1,7 @@
 #include "physics.h"
 #include "switches.h"
 #include "util.h"
+#include <iostream>
 using namespace std;
 
 // Movement validation and resource adjustments without structures
